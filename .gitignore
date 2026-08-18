@@ -1,0 +1,64 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+*.tsbuildinfo
+.next/
+out/
+dist/
+build/
+coverage/
+.nyc_output/
+.vercel/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+uv.lock
+.python-version
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+serviceAccount*.json
+
+# Media / generated assets
+*.mp4
+*.mov
+*.gif
+*.wav
+*.mp3
+*.srt
+!.fixtures/**
+!.tapes/**
+media/
+assets/generated/
+
+# Database / storage
+*.sqlite3
+pgdata/
+minio-data/
+
+# Misc
+.DS_Store
+*.log
+logs/
+*.swp
+.idea/
+.vscode/
+!.vscode/extensions.json
+
+# mise
+.mise.local.toml

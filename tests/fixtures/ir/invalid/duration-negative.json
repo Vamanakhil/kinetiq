@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "id": "idea_bad",
+  "topic": "x",
+  "audience": "linux-developers",
+  "duration": -5,
+  "hook": { "text": "", "style": "question" },
+  "sections": [],
+  "voice": { "style": "confident_technical", "pace": 0.2, "provider": "auto" },
+  "visual": {},
+  "fact_refs": [],
+  "meta": {}
+}

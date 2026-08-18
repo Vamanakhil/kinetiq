@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "id": "idea_042",
+  "topic": "zoxide",
+  "audience": "linux-developers",
+  "duration": 40,
+  "hook": { "text": "Still typing cd everywhere?", "style": "question" },
+  "sections": [
+    { "type": "terminal_demo", "command": "z foo", "duration": 9 },
+    {
+      "type": "explanation",
+      "text": "zoxide learns your most-used directories and jumps there instantly.",
+      "duration": 7
+    },
+    {
+      "type": "browser_shot",
+      "url": "https://github.com/ajeetdsouza/zoxide",
+      "action": "scroll_readme",
+      "duration": 8
+    },
+    {
+      "type": "project_card",
+      "repository": "ajeetdsouza/zoxide",
+      "duration": 6
+    },
+    {
+      "type": "cta",
+      "text": "Stop typing cd. Follow for more Linux speedups.",
+      "target": "channel",
+      "duration": 10
+    }
+  ],
+  "voice": { "style": "confident_technical", "pace": 1.05, "provider": "auto" },
+  "visual": {
+    "theme": "kinetiq_terminal_v1",
+    "caption_style": "kinetiq_captions_v1",
+    "change_cadence": 2.6,
+    "transitions": "cut",
+    "platform_profile": "master"
+  },
+  "fact_refs": ["factpack/idea-042#description", "factpack/idea-042#installation"],
+  "meta": { "format": "open_source_radar", "score": 91 }
+}

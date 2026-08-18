@@ -1,0 +1,15 @@
+{
+  "name": "@kinetiq/brand",
+  "version": "0.1.0",
+  "description": "Kinetiq Brand — BrandProfile types + platform render profiles",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0"
+  }
+}

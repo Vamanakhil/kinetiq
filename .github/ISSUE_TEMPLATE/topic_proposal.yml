@@ -1,0 +1,43 @@
+name: Topic proposal
+description: Propose a topic / content idea for the Content Brain
+title: "[topic]: "
+labels: ["content"]
+body:
+  - type: markdown
+    attributes:
+      value: "Ideas feed the Content Brain. Include sources so the fact pack can carry provenance."
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+      description: e.g. "fzf", "Linux internals", "a new open-source release"
+    validations:
+      required: true
+  - type: dropdown
+    id: audience
+    attributes:
+      label: Audience
+      options: ["linux-developers", "dev-tools-users", "backend-engineers", "general"]
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: Format
+      options: ["terminal_trick", "open_source_radar", "under_the_hood", "build_log", "unsure"]
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Links (GitHub repo, HN thread, article, docs) to ground the facts.
+      placeholder: |
+        - https://github.com/junegunn/fzf
+        - https://news.ycombinator.com/item?id=...
+    validations:
+      required: true
+  - type: textarea
+    id: hook
+    attributes:
+      label: Suggested hook
+      description: Optional — a strong first line.
+      placeholder: "Your terminal has a search engine."

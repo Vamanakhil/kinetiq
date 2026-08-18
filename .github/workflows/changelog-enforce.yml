@@ -1,0 +1,26 @@
+name: Changelog
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  enforce:
+    name: Enforce CHANGELOG entry
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Verify CHANGELOG was touched (docs-only PRs may bypass)
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          changed="$(git diff --name-only "$BASE"..."$HEAD" | grep -c '^CHANGELOG.md$' || true)"
+          docs_only="$(git diff --name-only "$BASE"..."$HEAD" | grep -v -E '^(CHANGELOG.md|docs/|\.github/|README.md|CONTRIBUTING.md|LICENSE|CODE_OF_CONDUCT.md|SECURITY.md|GOVERNANCE.md|\.editorconfig|\.gitignore|\.gitattributes)$' | wc -l | tr -d ' ')"
+          if [[ "$docs_only" -gt 0 && "$changed" -eq 0 ]]; then
+            echo "::error::Add an entry to CHANGELOG.md under [Unreleased] for this change."
+            exit 1
+          fi
+          echo "changelog ok"

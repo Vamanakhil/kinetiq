@@ -1,0 +1,21 @@
+{
+  "name": "@kinetiq/motion-engine",
+  "version": "0.1.0",
+  "description": "Kinetiq Motion Engine — Remotion components composed from Content IR",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@kinetiq/content-ir": "workspace:*",
+    "react": "^19.0.0",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.9.0"
+  }
+}

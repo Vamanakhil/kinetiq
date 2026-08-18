@@ -1,0 +1,19 @@
+# Normalize line endings
+* text=auto
+
+# Shell/Python scripts
+*.sh text eol=lf
+*.py text eol=lf
+
+# Markdown/docs
+*.md text eol=lf
+
+# Media should never be normalized or merged
+*.mp4 binary
+*.mov binary
+*.wav binary
+*.mp3 binary
+*.gif binary
+*.png binary
+*.jpg binary
+*.jpeg binary

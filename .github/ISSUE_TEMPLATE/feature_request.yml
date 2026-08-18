@@ -1,0 +1,41 @@
+name: Feature request
+description: Suggest a new subsystem, format, or capability
+title: "[feat]: "
+labels: ["feat"]
+body:
+  - type: markdown
+    attributes:
+      value: "Suggestions are welcome. For large/architectural changes, please align with maintainers first (see GOVERNANCE.md)."
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / motivation
+      description: What is the problem this feature solves?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How should Kinetiq address it?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: What else did you consider?
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority tier
+      options: ["P0", "P1", "P2"]
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Does this affect the Content IR contract?
+      options:
+        - label: Yes — schema change (requires RFC / MAJOR bump)
+        - label: No — additive, no schema change

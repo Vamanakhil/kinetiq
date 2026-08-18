@@ -1,0 +1,32 @@
+[project]
+name = "kt-ai-worker"
+version = "0.1.0"
+description = "Kinetiq AI Worker — LLM routing, research, scripting, TTS/STT, analytics learning"
+requires-python = ">=3.14"
+dependencies = [
+  "kt-sdk",
+  "kt-content-brain",
+  "kt-research",
+  "kt-script-engine",
+  "kt-qa-engine",
+  "kt-analytics",
+  "httpx>=0.28",
+  "redis>=5.2",
+  "openai>=1.60",
+  "kokoro>=0.9",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["kt_ai_worker"]
+
+[tool.uv.sources]
+kt-sdk = { workspace = true }
+kt-content-brain = { workspace = true }
+kt-research = { workspace = true }
+kt-script-engine = { workspace = true }
+kt-qa-engine = { workspace = true }
+kt-analytics = { workspace = true }

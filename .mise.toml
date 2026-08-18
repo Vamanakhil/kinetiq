@@ -1,0 +1,38 @@
+# Kinetiq — one toolchain to rule them all (mise: runtimes + tasks + env).
+# Docs: https://mise.jdx.dev
+
+[tools]
+node = "24"           # 2026 LTS
+bun = "1.3"
+python = "3.14"
+uv = "0.12"
+ffmpeg = "8"          # VHS/Remotion normalization
+git = "2"
+gh = "latest"
+jq = "latest"
+vhs = "aqua:charmbracelet/vhs"   # terminal capture engine
+ttyd = "latest"                 # VHS dependency
+
+[env]
+_.file = ".env"
+KINETIQ_ENV = "development"
+
+[tasks.setup]
+description = "One-shot setup (alias for make setup)"
+run = "make setup"
+
+[tasks.dev]
+description = "Run the full dev stack"
+run = "make dev"
+
+[tasks.services]
+description = "Start local services via brew"
+run = "make services"
+
+[tasks.test]
+description = "Run all tests"
+run = "make test"
+
+[tasks.lint]
+description = "Lint Python + TypeScript"
+run = "make lint"

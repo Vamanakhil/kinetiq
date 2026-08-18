@@ -1,0 +1,27 @@
+name-template: "v$RESOLVED_VERSION"
+tag-template: "v$RESOLVED_VERSION"
+categories:
+  - title: "🚀 Features"
+    labels: ["feat", "feature"]
+  - title: "🐛 Bug Fixes"
+    labels: ["fix", "bug"]
+  - title: "🧪 Tests"
+    labels: ["test"]
+  - title: "📝 Documentation"
+    labels: ["docs"]
+  - title: "🧰 Maintenance"
+    labels: ["chore", "refactor", "perf", "build", "ci"]
+change-template: "- $TITLE (#$NUMBER) @$AUTHOR"
+version-resolver:
+  major:
+    labels: ["breaking"]
+  minor:
+    labels: ["feat", "feature"]
+  patch:
+    labels: ["fix", "bug", "test", "docs", "chore", "refactor", "perf", "build", "ci"]
+template: |
+  ## What's Changed
+
+  $CHANGES
+
+  **Full Changelog**: https://github.com/your-org/kinetiq/compare/$PREVIOUS_TAG...v$RESOLVED_VERSION
