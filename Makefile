@@ -22,6 +22,9 @@ services: ## Start local services (postgres, redis, minio) via brew
 dev: ## Run API + web + workers with live reload
 	./scripts/dev.sh
 
+compile: ## Render a test video fully offline (no services, no API keys)
+	uv run kt-compile zoxide --format terminal_trick --duration 30 --out output
+
 api: ## Run only the FastAPI backend
 	uv run --directory apps/api uvicorn app.main:app --reload --host "$${API_HOST:-0.0.0.0}" --port "$${API_PORT:-8001}"
 

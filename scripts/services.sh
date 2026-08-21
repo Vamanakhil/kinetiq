@@ -11,7 +11,13 @@ ok()    { printf '\033[1;32m%s\033[0m\n' "$*"; }
 warn()  { printf '\033[1;33m%s\033[0m\n' "$*"; }
 die()   { printf '\033[1;31m%s\033[0m\n' "$*" >&2; exit 1; }
 
-command -v brew >/dev/null 2>&1 || die "Homebrew is required: https://brew.sh"
+if ! command -v brew >/dev/null 2>&1; then
+  die "Homebrew is required for managed local services (https://brew.sh).
+On Linux, install the services natively instead:
+  sudo apt install -y postgresql redis minio     # Debian/Ubuntu
+  sudo dnf install -y postgresql-server redis    # Fedora
+The video compiler itself does NOT need these services."
+fi
 
 POSTGRES_FORMULA="postgresql@17"
 SERVICES=(redis minio)

@@ -7,43 +7,51 @@ covers three paths:
 2. **Manual setup** — step-by-step
 3. **GUI alternative** — DBngin for databases
 
-> Requirements: macOS (primary) or Linux. **Homebrew** and **mise** are the only
-> prerequisites.
+> Requirements: **mise** is the only hard prerequisite (macOS or Linux). Homebrew is
+> only needed on macOS for the optional local services (postgres/redis/minio) — the
+> video compiler itself runs fully offline without any of them.
 
 ## 0. Prerequisites
 
 ```bash
-# 1) Homebrew (skip if installed)
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-
-# 2) mise — the single toolchain manager for the repo
+# macOS
 brew install mise
 
-# 3) activate mise in your shell (add to ~/.zshrc or ~/.bashrc)
-eval "$(mise activate zsh)"
+# Linux — one-liner installer
+curl https://mise.run | sh
+
+# activate mise in your shell (add to ~/.zshrc or ~/.bashrc)
+eval "$(mise activate zsh)"        # Linux: eval "$(~/.local/bin/mise activate zsh)"
 ```
 
 Everything else — Node, Bun, Python, uv, FFmpeg, git, gh — is installed **by mise**
 from the pinned versions in `.mise.toml`. No nvm, no pyenv, no manual downloads.
 
+On Linux, narration needs a TTS engine:
+
+```bash
+sudo apt install -y espeak-ng      # Debian/Ubuntu
+```
+
 ## 1. Quick start (one shot)
 
 ```bash
-git clone https://github.com/vamanakhil/kinetiq.git
+git clone https://github.com/Vamanakhil/kinetiq.git
 cd kinetiq
-make setup
+make setup            # toolchain + deps + .env — compiler-ready, no services needed
+make compile          # optional proof: renders a test video offline
+make setup --with-services   # macOS only: also start postgres/redis/minio + seed DB
 ```
 
 `make setup` (idempotent — safe to re-run) does all of the following:
 
 | Step | Command inside setup |
 |---|---|
-| Toolchain | `mise install` |
-| Local services | installs + starts PostgreSQL 17 (+pgvector), Redis, MinIO via Homebrew |
+| Toolchain | `mise install` (node, bun, python, uv, ffmpeg) |
 | TS deps | `bun install` |
-| Python deps | `uv sync` |
+| Python deps | `uv sync --all-packages` |
 | Env file | copies `.env.example` → `.env` (never overwrites existing) |
-| Database | creates `kinetiq` DB, runs migrations, seeds sample data |
+| Services + DB | macOS only: brew services + `scripts/seed.sh` (`--with-services`) |
 
 Verify everything:
 
@@ -57,18 +65,15 @@ make healthcheck
 # 1) Toolchain
 mise install
 
-# 2) Local services
-./scripts/services.sh start        # postgres, redis, minio
-./scripts/services.sh status
-
-# 3) Dependencies
+# 2) Dependencies
 bun install
-uv sync
+uv sync --all-packages
 
-# 4) Environment
+# 3) Environment
 cp .env.example .env
 
-# 5) Database + seed
+# 4) Optional: local services (macOS via Homebrew; see section 3)
+./scripts/services.sh start
 ./scripts/seed.sh
 ```
 

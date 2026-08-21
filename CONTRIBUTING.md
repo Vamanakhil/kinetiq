@@ -38,16 +38,20 @@ publish) is opinionated by design.
 
 ### Prerequisites
 
-- **macOS** (primary) or **Linux**. Windows via WSL2 works but is community-supported.
+- **macOS** or **Linux**. Windows via WSL2 works but is community-supported.
 - **mise** — the single toolchain manager for the whole repo.
 
 ```bash
+# macOS
 brew install mise
+# Linux
+curl https://mise.run | sh
+
 eval "$(mise activate zsh)"   # add to ~/.zshrc
 ```
 
-- **Homebrew** — required for local services (Postgres, Redis, MinIO). We deliberately
-  run **no Docker**; everything runs as native local processes.
+- **Homebrew** (macOS only) — optional, for local services (Postgres, Redis, MinIO).
+  The compiler pipeline needs none of them. We deliberately run **no Docker**.
 
 ### One-shot setup
 
@@ -58,11 +62,11 @@ make setup
 
 `make setup` is idempotent. It:
 
-1. installs every pinned tool via `mise install`
-2. installs Homebrew services (PostgreSQL 17 + pgvector, Redis, MinIO)
-3. installs TypeScript deps with **bun** and Python deps with **uv**
-4. generates `.env` from `.env.example`
-5. creates the `kinetiq` database, runs migrations, and seeds sample data
+1. installs every pinned tool via `mise install` (node, bun, python, uv, ffmpeg)
+2. installs TypeScript deps with **bun** and Python deps with **uv**
+3. generates `.env` from `.env.example`
+4. on macOS with Homebrew: also starts local services and seeds the database
+   (`make setup --with-services` to force it)
 
 > Prefer a GUI for databases? Install [DBngin](https://dbngin.com) (free) and skip the
 > brew services step — see [docs/INSTALLATION.md](docs/INSTALLATION.md).
@@ -71,11 +75,10 @@ make setup
 
 ```bash
 mise install
-./scripts/services.sh start
 bun install
-uv sync
+uv sync --all-packages
 cp .env.example .env
-./scripts/seed.sh
+./scripts/seed.sh        # optional — only for the DB-backed platform stack
 ```
 
 ## Project structure

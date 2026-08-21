@@ -80,28 +80,46 @@ Content IR spec: [docs/IR-SPEC.md](docs/IR-SPEC.md)
 
 ---
 
-## Quick start (local, no Docker)
+## Quick start
 
-Requires macOS (Linux works for everything except `say`-based TTS),
-[mise](https://mise.jdx.dev) and [Homebrew](https://brew.sh).
+Two prerequisites only: **mise** (toolchain manager) and **FFmpeg** is pulled in by
+mise automatically. Works on macOS and Linux.
+
+**1 — Install mise**
 
 ```bash
+# macOS
 brew install mise
-eval "$(mise activate zsh)"     # add to ~/.zshrc
-git clone https://github.com/vamanakhil/kinetiq.git && cd kinetiq
-make setup                       # toolchain + services + deps + env + db + seed
-make dev                         # API :8001 + dashboard :3100 + workers
+echo 'eval "$(mise activate zsh)"' >> ~/.zshrc && exec zsh
+
+# Linux (Debian/Ubuntu/Fedora/arch — one-liner)
+curl https://mise.run | sh
+echo 'eval "$(~/.local/bin/mise activate zsh)"' >> ~/.zshrc && exec zsh
 ```
 
-Then open **http://localhost:3100/compile**, type a topic (try `zoxide`), pick a
-format, and compile. CLI equivalent:
+**2 — Clone, setup, run**
 
 ```bash
-uv run kt-compile zoxide --format terminal_trick --duration 30 --out output
+git clone https://github.com/Vamanakhil/kinetiq.git && cd kinetiq
+make setup          # toolchain + deps + .env  (~2 min, zero API keys)
+make compile        # proof: renders a test video fully offline
+make dev            # API :8001 + dashboard :3100 + workers
 ```
 
-That's it. `make setup` is idempotent and safe to re-run. Detailed steps, GUI
-alternatives (DBngin), and manual setup: [docs/INSTALLATION.md](docs/INSTALLATION.md).
+**3 — Compile your first video**
+
+Open **http://localhost:3100/compile**, type a topic (try `zoxide`), pick a format,
+hit compile. Or straight from the CLI:
+
+```bash
+uv run kt-compile ripgrep --format open_source_radar --duration 30 --out output
+```
+
+> **Linux note:** narration uses `espeak-ng` (`sudo apt install espeak-ng`) or any
+> macOS `say`. Postgres/Redis/MinIO are **not required** to compile — they power the
+> optional full platform stack (`make setup --with-services` on macOS).
+
+Detailed steps: [docs/INSTALLATION.md](docs/INSTALLATION.md).
 
 ## Tech stack
 
@@ -112,7 +130,7 @@ alternatives (DBngin), and manual setup: [docs/INSTALLATION.md](docs/INSTALLATIO
 | API | FastAPI · Python 3.14 |
 | Package mgrs | bun (TS) · uv (Python) |
 | Lint/format | Biome · ruff + mypy |
-| DB / cache / storage | PostgreSQL 17 (+pgvector) · Redis 7 · MinIO — **all local** |
+| DB / cache / storage *(optional)* | PostgreSQL 17 (+pgvector) · Redis 7 · MinIO — not needed for the compiler |
 | Terminal demo | Animated typewriter renderer (Pillow + FFmpeg) — real commands, real output |
 | Video | FFmpeg 8 (assemble + normalize) · Pillow (cards/frames) |
 | **LLM** | Ollama (local) → Groq / Gemini / OpenRouter free tiers — hybrid router *(optional)* |

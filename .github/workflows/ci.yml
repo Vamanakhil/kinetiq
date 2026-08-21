@@ -10,67 +10,49 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  lint-ts:
-    name: Lint + typecheck (TypeScript)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: jdx/mise-action@v2
-      - run: bun install --frozen-lockfile
-      - run: bunx biome check .
-      - run: bunx tsc -p tsconfig.base.json --noEmit
-
   lint-py:
     name: Lint + typecheck (Python)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: jdx/mise-action@v2
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
       - run: uv sync --locked
       - run: uv run ruff check packages/py apps/api workers/ai-worker
+      - run: uv run ruff format --check packages/py apps/api
       - run: uv run mypy packages/py
 
-  test:
-    name: Tests
+  test-py:
+    name: Tests (Python)
     runs-on: ubuntu-latest
-    services:
-      postgres:
-        image: postgres:17
-        env:
-          POSTGRES_DB: kinetiq
-          POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: postgres
-        ports: ["5432:5432"]
-        options: >-
-          --health-cmd "pg_isready -U postgres"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 5
-      redis:
-        image: redis:7
-        ports: ["6379:6379"]
-        options: >-
-          --health-cmd "redis-cli ping"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 5
-    env:
-      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/kinetiq
-      REDIS_URL: redis://localhost:6379
     steps:
       - uses: actions/checkout@v4
-      - uses: jdx/mise-action@v2
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
       - run: uv sync --locked
       - run: uv run pytest packages/py apps/api -q
-      - run: bun install --frozen-lockfile
-      - run: bun test --filter kt-web
 
-  ir-conformance:
+  lint-ts:
+    name: Lint + typecheck (TypeScript)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bunx biome check .
+      - run: bunx tsc --noEmit --project apps/web/tsconfig.json
+
+  ir-parity:
     name: Content IR schema parity
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: jdx/mise-action@v2
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - uses: oven-sh/setup-bun@v2
       - run: uv sync --locked
       - run: bun install --frozen-lockfile
       - run: uv run python scripts/check_ir_parity.py

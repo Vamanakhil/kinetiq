@@ -1,10 +1,12 @@
-"""Voice synthesis — macOS `say` (zero-dependency, always works) with an optional
-kokoro-onnx backend when installed. Returns per-line audio files + durations so the
-compiler can time visuals to the actual narration (voice-driven timing).
+"""Voice synthesis — zero-dependency by design: macOS `say`, or `espeak-ng` on
+Linux, with an optional kokoro-onnx backend when installed. Returns per-line audio
+files + durations so the compiler can time visuals to the actual narration
+(voice-driven timing).
 """
 
 from __future__ import annotations
 
+import shutil
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
@@ -18,6 +20,9 @@ VOICES = ("Rishi", "Aman", "Veena", "Samantha")
 
 # Slower, clearer read than the ~175 wpm default.
 RATE = 150
+
+# espeak-ng voice used when `say` is unavailable (Linux). `en-in` is Indian English.
+ESPEAK_VOICE = "en-in"
 
 
 @dataclass
@@ -51,25 +56,42 @@ def current_voice() -> str:
     return _VOICE
 
 
+def _has_say() -> bool:
+    return shutil.which("say") is not None
+
+
 def synth_line(text: str, out_wav: Path, voice: str | None = None, rate: int = RATE) -> float:
-    """Synthesize one narration line to a WAV via `say` + ffmpeg. Returns duration."""
-    voice = voice or current_voice()
-    aiff = out_wav.with_suffix(".aiff")
-    _run("say", "-v", voice, "-r", str(rate), "-o", str(aiff), text)
+    """Synthesize one narration line to a normalized 44.1 kHz mono WAV. Returns duration."""
+    if _has_say():
+        voice = voice or current_voice()
+        aiff = out_wav.with_suffix(".aiff")
+        _run("say", "-v", voice, "-r", str(rate), "-o", str(aiff), text)
+        src: Path = aiff
+    else:
+        if shutil.which("espeak-ng") is None:
+            msg = (
+                "No TTS engine found. Install one:\n"
+                "  macOS: built-in `say`\n"
+                "  Linux: sudo apt install espeak-ng"
+            )
+            raise RuntimeError(msg)
+        src = out_wav
+        _run("espeak-ng", "-v", ESPEAK_VOICE, "-s", str(rate), "-w", str(out_wav), text)
     _run(
         "ffmpeg",
         "-y",
         "-loglevel",
         "error",
         "-i",
-        str(aiff),
+        str(src),
         "-ar",
         "44100",
         "-ac",
         "1",
         str(out_wav),
     )
-    aiff.unlink(missing_ok=True)
+    if src != out_wav:
+        src.unlink(missing_ok=True)
     return probe_duration(out_wav)
 
 

@@ -6,12 +6,10 @@ node = "24"           # 2026 LTS
 bun = "1.3"
 python = "3.14"
 uv = "0.12"
-ffmpeg = "8"          # VHS/Remotion normalization
+ffmpeg = "8"          # render + audio normalization
 git = "2"
 gh = "latest"
 jq = "latest"
-vhs = "aqua:charmbracelet/vhs"   # terminal capture engine
-ttyd = "latest"                 # VHS dependency
 
 [env]
 _.file = ".env"
