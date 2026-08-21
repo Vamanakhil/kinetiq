@@ -55,4 +55,5 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - run: uv sync --all-packages --locked
       - run: bun install --frozen-lockfile
+      - run: bun run --cwd packages/ts/content-ir build
       - run: uv run python scripts/check_ir_parity.py

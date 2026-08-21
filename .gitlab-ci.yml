@@ -54,4 +54,5 @@ ir-conformance:
     - export PATH="$HOME/.local/bin:$PATH"
     - uv sync --all-packages --locked
     - bun install --frozen-lockfile
+    - bun run --cwd packages/ts/content-ir build
     - uv run python scripts/check_ir_parity.py
