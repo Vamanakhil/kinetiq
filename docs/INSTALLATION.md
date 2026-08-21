@@ -23,7 +23,7 @@ brew install mise
 eval "$(mise activate zsh)"
 ```
 
-Everything else — Node, Bun, Python, uv, FFmpeg, VHS, git, gh — is installed **by mise**
+Everything else — Node, Bun, Python, uv, FFmpeg, git, gh — is installed **by mise**
 from the pinned versions in `.mise.toml`. No nvm, no pyenv, no manual downloads.
 
 ## 1. Quick start (one shot)
@@ -74,11 +74,12 @@ cp .env.example .env
 
 ### Optional free API keys
 
-The core pipeline works with **zero API keys** (local Ollama + Kokoro). Add free keys as
-you want better quality — see [FREE-TIER.md](FREE-TIER.md) for how to get each one:
+The compiler pipeline works with **zero API keys** — research hits free public
+endpoints, narration uses macOS `say`, and rendering is fully offline. LLM keys
+(Ollama/Groq/Gemini) only upgrade idea-scoring quality — see [FREE-TIER.md](FREE-TIER.md):
 
 ```bash
-# edit .env and fill: GROQ_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY, MISO_API_KEY, ...
+# edit .env and fill: GROQ_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY, ...
 ```
 
 ## 3. GUI alternative (DBngin)
@@ -99,7 +100,7 @@ service step.
 ## 4. Running the stack
 
 ```bash
-make dev            # API (:8000) + web (:3000) + both workers
+make dev            # API (:8001) + web (:3100) + both workers
 make api            # FastAPI only
 make web            # Next.js only
 make services       # start postgres/redis/minio only
@@ -107,11 +108,15 @@ make services       # start postgres/redis/minio only
 
 | Service | URL | Defaults |
 |---|---|---|
-| Dashboard | http://localhost:3000 | — |
-| API (health) | http://localhost:8000/health | — |
+| Dashboard | http://localhost:3100 | — |
+| API (health) | http://localhost:8001/health | — |
 | Postgres | localhost:5432 | user/db `kinetiq` |
 | Redis | localhost:6379 | — |
 | MinIO API / console | localhost:9000 / :9001 | `minioadmin` / `minioadmin` |
+
+Ports are overridable: `API_PORT=8020 WEB_PORT=3200 make dev`. The API binds
+`0.0.0.0` by default so it is reachable from your LAN or Tailscale IP; set
+`API_HOST=127.0.0.1` to keep it local-only.
 
 ## 5. Common tasks
 
@@ -131,8 +136,8 @@ make reset         # stop services, clear data, full re-setup
 | `mise: command not found` | Run `eval "$(mise activate zsh)"` or open a new shell |
 | Port 5432/6379/9000 in use | `scripts/services.sh stop`, check for other Postgres/Redis installs, or change ports in `.env` |
 | `psql: FATAL database kinetiq does not exist` | Run `./scripts/seed.sh` |
-| Ollama unavailable (LLM errors) | Start it (`ollama serve`) or set a free-tier key in `.env` |
-| Voice falls back to Kokoro unexpectedly | `KINETIQ_VOICE_PROVIDER` is `kokoro`; set to `miso` and add `MISO_API_KEY` for the human tier |
+| Ollama unavailable (LLM errors) | Start it (`ollama serve`) or set a free-tier key in `.env` — or compile with `enrich: false`; the pipeline never requires an LLM |
+| Voice sounds wrong / silent | macOS `say` is the default narrator; check `say "test"` works. Linux users should install `speech-dispatcher` or a Kokoro backend |
 | DBngin port conflicts | Use DBngin's per-engine ports and mirror them in `.env` |
 
 ## 7. Uninstall
