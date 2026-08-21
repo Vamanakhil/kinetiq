@@ -9,6 +9,7 @@ export const audiences = [
   "general",
 ] as const
 export const sectionTypes = [
+  "cover",
   "terminal_demo",
   "explanation",
   "project_card",
@@ -17,6 +18,8 @@ export const sectionTypes = [
   "stat",
   "callout",
   "cta",
+  "merits",
+  "alternatives",
 ] as const
 export const voiceProviders = ["auto", "kokoro", "miso", "fish", "elevenlabs"] as const
 export const platformProfiles = ["master", "youtube", "instagram", "tiktok"] as const
@@ -51,6 +54,7 @@ export const sectionSchema = z.object({
   tone: z.string().optional(),
   target: z.string().optional(),
   options: z.record(z.unknown()).optional(),
+  bullets: z.array(z.string()).optional(),
   unverified: z.boolean().default(false),
   voice: z.array(lineSchema).optional(),
 })

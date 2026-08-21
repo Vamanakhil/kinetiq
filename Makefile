@@ -23,7 +23,7 @@ dev: ## Run API + web + workers with live reload
 	./scripts/dev.sh
 
 api: ## Run only the FastAPI backend
-	uv run --directory apps/api uvicorn app.main:app --reload --port 8000
+	uv run --directory apps/api uvicorn app.main:app --reload --host "$${API_HOST:-0.0.0.0}" --port "$${API_PORT:-8001}"
 
 web: ## Run only the Next.js dashboard
 	bun run --cwd apps/web dev

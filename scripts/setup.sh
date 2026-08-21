@@ -56,7 +56,7 @@ cat <<'EOF'
   ┌───────────────────────────────────────────────────────────────┐
   │  Kinetiq is ready.                                           │
   │                                                               │
-  │    make dev          run API (:8000) + web (:3000) + workers │
+  │    make dev          run API (:8001) + web (:3100) + workers │
   │    make healthcheck  verify every service                    │
   │    make services     start/stop postgres+redis+minio         │
   │                                                               │

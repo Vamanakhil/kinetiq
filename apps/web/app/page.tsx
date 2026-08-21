@@ -9,10 +9,15 @@ export default function Home() {
         Research once. Demonstrate automatically. Explain beautifully. Publish everywhere. Learn
         from the audience.
       </p>
+      <a
+        href="/compile"
+        className="inline-flex w-fit rounded-lg bg-cyan-400 px-5 py-2.5 font-mono text-sm font-semibold text-zinc-950 transition hover:bg-cyan-300"
+      >
+        try the compiler →
+      </a>
       <div className="flex gap-2 font-mono text-xs text-zinc-500">
-        <span className="rounded border border-zinc-800 px-2 py-1">Phase 0 — Brand</span>
         <span className="rounded border border-cyan-500/40 px-2 py-1 text-cyan-300">
-          Phase 1 — Video compiler (north star)
+          Phase 1 — Video compiler (working)
         </span>
         <span className="rounded border border-zinc-800 px-2 py-1">Phase 2+ — Content brain</span>
       </div>

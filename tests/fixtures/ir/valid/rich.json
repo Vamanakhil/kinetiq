@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "id": "idea_088",
+  "topic": "ripgrep",
+  "audience": "linux-developers",
+  "duration": 45,
+  "hook": { "text": "You think grep is slow. It does not have to be.", "style": "paradox" },
+  "sections": [
+    { "type": "terminal_demo", "command": "rg --help", "duration": 6 },
+    {
+      "type": "merits",
+      "bullets": ["Ridiculously fast", "Zero config, drop-in", "Written in Rust"],
+      "text": "Why rg is great",
+      "duration": 8
+    },
+    {
+      "type": "alternatives",
+      "bullets": ["grep", "the_silver_searcher", "ripgrep-all"],
+      "text": "Try these too",
+      "duration": 7
+    },
+    { "type": "project_card", "repository": "BurntSushi/ripgrep", "duration": 6 },
+    { "type": "callout", "text": "Install: cargo install ripgrep", "tone": "tip", "duration": 6 },
+    {
+      "type": "cta",
+      "text": "Follow for more terminal speedups.",
+      "target": "channel",
+      "duration": 8
+    }
+  ],
+  "voice": { "style": "confident_technical", "pace": 1.0, "provider": "auto" },
+  "visual": {
+    "theme": "kinetiq_terminal_v1",
+    "caption_style": "kinetiq_captions_v1",
+    "change_cadence": 2.6,
+    "transitions": "fade",
+    "platform_profile": "master"
+  },
+  "fact_refs": ["factpack/idea-088#description", "factpack/idea-088#installation"],
+  "meta": { "format": "terminal_trick", "score": 88 }
+}

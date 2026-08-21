@@ -29,7 +29,7 @@ from the pinned versions in `.mise.toml`. No nvm, no pyenv, no manual downloads.
 ## 1. Quick start (one shot)
 
 ```bash
-git clone https://github.com/your-org/kinetiq.git
+git clone https://github.com/vamanakhil/kinetiq.git
 cd kinetiq
 make setup
 ```

@@ -22,7 +22,6 @@ venv/
 .ruff_cache/
 .mypy_cache/
 htmlcov/
-uv.lock
 .python-version
 
 # Env / secrets
@@ -45,6 +44,8 @@ serviceAccount*.json
 !.tapes/**
 media/
 assets/generated/
+output/
+apps/output/
 
 # Database / storage
 *.sqlite3

@@ -34,14 +34,16 @@ class RenderReport:
     file_size_bytes: int = 0
 
 
-def run_technical_qa(report: RenderReport) -> list[CheckResult]:
+def run_technical_qa(report: RenderReport, min_duration: float = 20.0) -> list[CheckResult]:
     checks: list[CheckResult] = [
         CheckResult(
             "resolution",
             report.resolution.startswith("1080x1920") or report.resolution.startswith("2160x3840"),
         ),
         CheckResult("fps", report.fps >= 24),
-        CheckResult("duration", 20.0 <= report.duration <= 90.0, detail=f"{report.duration:.1f}s"),
+        CheckResult(
+            "duration", min_duration <= report.duration <= 90.0, detail=f"{report.duration:.1f}s"
+        ),
         CheckResult("codec_h264", report.codec.startswith("h264")),
         CheckResult("audio_present", report.has_audio),
         CheckResult("audio_clipping", not report.audio_clipped),

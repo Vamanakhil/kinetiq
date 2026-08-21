@@ -24,4 +24,4 @@ template: |
 
   $CHANGES
 
-  **Full Changelog**: https://github.com/your-org/kinetiq/compare/$PREVIOUS_TAG...v$RESOLVED_VERSION
+  **Full Changelog**: https://github.com/vamanakhil/kinetiq/compare/$PREVIOUS_TAG...v$RESOLVED_VERSION

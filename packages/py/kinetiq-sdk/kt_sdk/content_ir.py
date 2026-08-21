@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 
 Audience = Literal["linux-developers", "dev-tools-users", "backend-engineers", "general"]
 SectionType = Literal[
+    "cover",
     "terminal_demo",
     "explanation",
     "project_card",
@@ -20,6 +21,8 @@ SectionType = Literal[
     "stat",
     "callout",
     "cta",
+    "merits",
+    "alternatives",
 ]
 Provider = Literal["auto", "kokoro", "miso", "fish", "elevenlabs"]
 
@@ -55,6 +58,7 @@ class Section(BaseModel):
     tone: str | None = None
     target: str | None = None
     options: dict[str, Any] | None = None
+    bullets: list[str] = Field(default_factory=list)
     unverified: bool = False
     voice: list[Line] | None = None
 

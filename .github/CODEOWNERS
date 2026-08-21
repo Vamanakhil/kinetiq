@@ -1,10 +1,10 @@
 # CODEOWNERS — default owners for review.
-# Replace `your-org` with your GitHub org/username and add maintainers.
+# Replace `vamanakhil` with your GitHub org/username and add maintainers.
 
-* @your-org/kinetiq-maintainers
+* @vamanakhil/kinetiq-maintainers
 
-docs/ @your-org/kinetiq-maintainers
-packages/ts/content-ir/ @your-org/kinetiq-maintainers
-packages/py/kinetiq-sdk/ @your-org/kinetiq-maintainers
-packages/ts/motion-engine/ @your-org/kinetiq-maintainers
-workers/ @your-org/kinetiq-maintainers
+docs/ @vamanakhil/kinetiq-maintainers
+packages/ts/content-ir/ @vamanakhil/kinetiq-maintainers
+packages/py/kinetiq-sdk/ @vamanakhil/kinetiq-maintainers
+packages/ts/motion-engine/ @vamanakhil/kinetiq-maintainers
+workers/ @vamanakhil/kinetiq-maintainers

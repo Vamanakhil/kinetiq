@@ -12,6 +12,7 @@ dependencies = [
   "psycopg[binary]>=3.2",
   "sqlalchemy>=2.0",
   "kt-sdk",
+  "kt-compiler",
 ]
 
 [build-system]
@@ -25,3 +26,4 @@ packages = ["app"]
 testpaths = ["tests"]
 [tool.uv.sources]
 kt-sdk = { workspace = true }
+kt-compiler = { workspace = true }

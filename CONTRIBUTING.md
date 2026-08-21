@@ -28,7 +28,7 @@ respectful, assume good intent, and build with the community.
 
 ## What we work on
 
-Check the [issues](https://github.com/your-org/kinetiq/issues) for `good first issue`
+Check the [issues](https://github.com/vamanakhil/kinetiq/issues) for `good first issue`
 and `help wanted` labels. The roadmap lives in [docs/PRD.md](docs/PRD.md). If you want
 to build a new subsystem or change the architecture, open an issue first to align with
 maintainers — the compiler pipeline (research → script → Content IR → render → QA →

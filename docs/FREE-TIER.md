@@ -45,11 +45,18 @@ OpenRouter for breadth. 429s degrade down the chain. Never single-provider.
 
 | Source | Free limits | Notes |
 |---|---|---|
-| **GitHub REST API** | 60 req/hr anonymous; 5,000/hr with token | get a free fine-grained token → `GITHUB_TOKEN` |
+| **GitHub REST API** | 60 req/hr anonymous; 5,000/hr with token | implemented — get a free fine-grained token → `GITHUB_TOKEN` |
 | **HN Firebase API** | keyless, real-time | `/v0/topstories.json`, item lookups |
-| **Algolia HN Search** | keyless | full-text + date/tag filters for trends |
-| **Google News RSS** | keyless | RSS feeds for tech-news radar |
-| **Reddit JSON** | keyless | `.json` endpoints for r/programming etc. |
+| **Algolia HN Search** | keyless | implemented — used for per-topic story/points lookup |
+| **Google News RSS** | keyless | implemented — top 3 headlines per topic |
+| **Reddit JSON** | keyless | `.json` endpoints for r/programming etc. (not yet wired) |
+
+> The `kt-research` engine currently implements GitHub (repo + search with exact-name
+> matching + latest release + README fetch), Algolia HN, Google News RSS, user-supplied
+> source scraping (README / article / website), on-machine command verification, merit
+> bullets, and alternatives (curated map + GitHub topic-search fallback). Each source
+> fails independently with retries on 5xx; results are cached 60 s in-process. GitHub
+> anonymous search is 10 req/min — the retries in `_get_with_retry` stay well within it.
 
 ## Media & platform
 
