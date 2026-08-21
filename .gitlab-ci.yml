@@ -35,14 +35,14 @@ lint-ts:
 lint-py:
   stage: lint
   script:
-    - uv sync --locked
+    - uv sync --all-packages --locked
     - uv run ruff check packages/py apps/api workers/ai-worker
     - uv run mypy packages/py
 
 test-py:
   stage: test
   script:
-    - uv sync --locked
+    - uv sync --all-packages --locked
     - uv run pytest packages/py apps/api -q
 
 ir-conformance:
@@ -52,6 +52,6 @@ ir-conformance:
     - apt-get update >/dev/null && apt-get install -y python3 python3-venv >/dev/null
     - curl -LsSf https://astral.sh/uv/install.sh | sh
     - export PATH="$HOME/.local/bin:$PATH"
-    - uv sync --locked
+    - uv sync --all-packages --locked
     - bun install --frozen-lockfile
     - uv run python scripts/check_ir_parity.py
